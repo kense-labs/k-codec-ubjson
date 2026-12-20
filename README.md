@@ -1,6 +1,6 @@
 # k-codec-ubjson
 
-K0280 · 通用二进制对象 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0280 · 通用二进制对象 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 UBJSON 通用二进制 JSON 容器解析器，支持数组 [...] 与优化定型计数容器 [$type#count...]，校验元素边界与合法类型标记。
 
@@ -11,7 +11,7 @@ UBJSON 通用二进制 JSON 容器解析器，支持数组 [...] 与优化定型
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_ubjson;`：
 
 ```sh
-k add kense-labs/k-codec-ubjson --version "^0.1.0"
+k add kense-labs/k-codec-ubjson --version "^0.1.1"
 k lock
 k audit
 ```
