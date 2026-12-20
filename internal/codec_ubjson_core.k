@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_ubjson_core;
 
 import std;
 

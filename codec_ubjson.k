@@ -1,7 +1,7 @@
 namespace codec_ubjson;
 
 import std;
-import .internal.core;
+import .internal.codec_ubjson_core;
 
 struct UbContainer {
     optimized: bool = false,
@@ -28,7 +28,7 @@ fn read_container(buf: const u8[:], out: UbContainer&) -> i64 {
             return 2;
         }
         let elem_t = buf[2];
-        let elem_w = core::scalar_width(elem_t);
+        let elem_w = codec_ubjson_core::scalar_width(elem_t);
         if elem_w == 0 {
             return 2;
         }
