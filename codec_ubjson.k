@@ -10,14 +10,14 @@ struct UbContainer {
     consumed:  i64  = 0,
 }
 
-fn ubjson_diagnostic(rc: i64) -> const u8[:] {
+inline fn ubjson_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_array_start"; }
     if rc == 2 { return "invalid_optimized_header"; }
     return "truncated_or_unclosed";
 }
 
-fn read_container(buf: const u8[:], out: UbContainer&) -> i64 {
+inline fn read_container(buf: const u8[:], out: UbContainer&) -> i64 {
     out = UbContainer { .. };
     if buf.len < 2 || buf[0] != 91 {
         return 1;
