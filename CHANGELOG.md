@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-ubjson` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `scalar_width`, `write_optimized_array`, `write_u8_array`, `write_bool_array`, and `optimized_payload_slice`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

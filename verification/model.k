@@ -37,4 +37,16 @@ fn main() {
             }
         }
     }
+    var ubuf: u8[>..] = [];
+    let raw: u8[3] = [9, 8, 7];
+    let ok = codec_ubjson::write_u8_array(raw, ubuf);
+    var c1 = codec_ubjson::UbContainer { .. };
+    let r1 = codec_ubjson::read_container(ubuf[..], c1);
+    let pay = codec_ubjson::optimized_payload_slice(ubuf[..], c1);
+    var bbuf: u8[>..] = [];
+    let bv: bool[2] = [true, false];
+    codec_ubjson::write_bool_array(bv, bbuf);
+    var c2 = codec_ubjson::UbContainer { .. };
+    let r2 = codec_ubjson::read_container(bbuf[..], c2);
+    law(idx, true, ok && r1 == 0 && r2 == 0, pay.len == 3 && pay[2] == 7 && c2.count == 2 && codec_ubjson::scalar_width(108) == 4);
 }

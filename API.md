@@ -3,8 +3,13 @@
 建议导入名为 `codec_ubjson`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_container(input, options) -> Result
-ubjson_diagnostic(error) -> Diagnostic
+read_container(buf: const u8[:], out: UbContainer&) -> i64
+scalar_width(marker: u8) -> i64
+write_optimized_array(elem_type: u8, count: i64, payload: const u8[:], out: u8[>..]&) -> bool
+write_u8_array(data: const u8[:], out: u8[>..]&) -> bool
+write_bool_array(vals: const bool[:], out: u8[>..]&)
+optimized_payload_slice(buf: const u8[:], c: const UbContainer&) -> const u8[:]
+ubjson_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
